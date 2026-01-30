@@ -5,8 +5,6 @@ import com.amigoscode.exception.RequestValidationException;
 import com.amigoscode.exception.ResourceNotFoundException;
 import com.amigoscode.s3.S3Buckets;
 import com.amigoscode.s3.S3Service;
-import com.amigoscode.s3.S3Buckets;
-import com.amigoscode.s3.S3Service;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -165,7 +163,7 @@ class CustomerServiceTest {
         Customer customer = new Customer(id, "Alex", "alex@gmail.com", "password", 19, Gender.MALE);
         when(customerDao.selectCustomerById(id)).thenReturn(Optional.of(customer));
 
-        String newEmail = "alexandro@amigoscode.com";
+        String newEmail = "alexandro@test.com";
 
         CustomerUpdateRequest updateRequest = new CustomerUpdateRequest("Alexandro", newEmail, 23);
 
@@ -215,7 +213,7 @@ class CustomerServiceTest {
         Customer customer = new Customer(id, "Alex", "alex@gmail.com", "password", 19, Gender.MALE);
         when(customerDao.selectCustomerById(id)).thenReturn(Optional.of(customer));
 
-        String newEmail = "alexandro@amigoscode.com";
+        String newEmail = "alexandro@test.com";
 
         CustomerUpdateRequest updateRequest = new CustomerUpdateRequest(null, newEmail, null);
 
@@ -265,7 +263,7 @@ class CustomerServiceTest {
         Customer customer = new Customer(id, "Alex", "alex@gmail.com", "password", 19, Gender.MALE);
         when(customerDao.selectCustomerById(id)).thenReturn(Optional.of(customer));
 
-        String newEmail = "alexandro@amigoscode.com";
+        String newEmail = "alexandro@test.com";
 
         CustomerUpdateRequest updateRequest = new CustomerUpdateRequest(null, newEmail, null);
 
