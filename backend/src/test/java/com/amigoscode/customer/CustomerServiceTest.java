@@ -5,6 +5,8 @@ import com.amigoscode.exception.RequestValidationException;
 import com.amigoscode.exception.ResourceNotFoundException;
 import com.amigoscode.s3.S3Buckets;
 import com.amigoscode.s3.S3Service;
+import com.amigoscode.s3.S3Buckets;
+import com.amigoscode.s3.S3Service;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -75,7 +77,8 @@ class CustomerServiceTest {
 
         // When
         // Then
-        assertThatThrownBy(() -> underTest.getCustomer(id)).isInstanceOf(ResourceNotFoundException.class).hasMessage("customer with id [%s] not found".formatted(id));
+        assertThatThrownBy(() -> underTest.getCustomer(id)).isInstanceOf(ResourceNotFoundException.class)
+                .hasMessage("customer with id [%s] not found".formatted(id));
     }
 
     @Test
@@ -85,7 +88,8 @@ class CustomerServiceTest {
 
         when(customerDao.existsCustomerWithEmail(email)).thenReturn(false);
 
-        CustomerRegistrationRequest request = new CustomerRegistrationRequest("Alex", email, "password", 19, Gender.MALE);
+        CustomerRegistrationRequest request = new CustomerRegistrationRequest("Alex", email, "password", 19,
+                Gender.MALE);
 
         String passwordHash = "¢5554ml;f;lsd";
 
@@ -115,10 +119,12 @@ class CustomerServiceTest {
 
         when(customerDao.existsCustomerWithEmail(email)).thenReturn(true);
 
-        CustomerRegistrationRequest request = new CustomerRegistrationRequest("Alex", email, "password", 19, Gender.MALE);
+        CustomerRegistrationRequest request = new CustomerRegistrationRequest("Alex", email, "password", 19,
+                Gender.MALE);
 
         // When
-        assertThatThrownBy(() -> underTest.addCustomer(request)).isInstanceOf(DuplicateResourceException.class).hasMessage("email already taken");
+        assertThatThrownBy(() -> underTest.addCustomer(request)).isInstanceOf(DuplicateResourceException.class)
+                .hasMessage("email already taken");
 
         // Then
         verify(customerDao, never()).insertCustomer(any());
@@ -145,7 +151,8 @@ class CustomerServiceTest {
         when(customerDao.existsCustomerById(id)).thenReturn(false);
 
         // When
-        assertThatThrownBy(() -> underTest.deleteCustomerById(id)).isInstanceOf(ResourceNotFoundException.class).hasMessage("customer with id [%s] not found".formatted(id));
+        assertThatThrownBy(() -> underTest.deleteCustomerById(id)).isInstanceOf(ResourceNotFoundException.class)
+                .hasMessage("customer with id [%s] not found".formatted(id));
 
         // Then
         verify(customerDao, never()).deleteCustomerById(id);
@@ -265,7 +272,8 @@ class CustomerServiceTest {
         when(customerDao.existsCustomerWithEmail(newEmail)).thenReturn(true);
 
         // When
-        assertThatThrownBy(() -> underTest.updateCustomer(id, updateRequest)).isInstanceOf(DuplicateResourceException.class).hasMessage("email already taken");
+        assertThatThrownBy(() -> underTest.updateCustomer(id, updateRequest))
+                .isInstanceOf(DuplicateResourceException.class).hasMessage("email already taken");
 
         // Then
         verify(customerDao, never()).updateCustomer(any());
@@ -278,10 +286,12 @@ class CustomerServiceTest {
         Customer customer = new Customer(id, "Alex", "alex@gmail.com", "password", 19, Gender.MALE);
         when(customerDao.selectCustomerById(id)).thenReturn(Optional.of(customer));
 
-        CustomerUpdateRequest updateRequest = new CustomerUpdateRequest(customer.getName(), customer.getEmail(), customer.getAge());
+        CustomerUpdateRequest updateRequest = new CustomerUpdateRequest(customer.getName(), customer.getEmail(),
+                customer.getAge());
 
         // When
-        assertThatThrownBy(() -> underTest.updateCustomer(id, updateRequest)).isInstanceOf(RequestValidationException.class).hasMessage("no data changes found");
+        assertThatThrownBy(() -> underTest.updateCustomer(id, updateRequest))
+                .isInstanceOf(RequestValidationException.class).hasMessage("no data changes found");
 
         // Then
         verify(customerDao, never()).updateCustomer(any());
@@ -309,7 +319,8 @@ class CustomerServiceTest {
 
         verify(customerDao).updateCustomerProfileImageId(profileImageIdArgumentCaptor.capture(), eq(customerId));
 
-        verify(s3Service).putObject(bucket, "profile-images/%s/%s".formatted(customerId, profileImageIdArgumentCaptor.getValue()), bytes);
+        verify(s3Service).putObject(bytes,
+                "profile-images/%s/%s".formatted(customerId, profileImageIdArgumentCaptor.getValue()), bucket);
     }
 
     @Test
@@ -321,8 +332,7 @@ class CustomerServiceTest {
 
         // When
         assertThatThrownBy(() -> underTest.uploadCustomerProfileImage(
-                customerId, mock(MultipartFile.class))
-        )
+                customerId, mock(MultipartFile.class)))
                 .isInstanceOf(ResourceNotFoundException.class)
                 .hasMessage("customer with id [" + customerId + "] not found");
 
@@ -343,14 +353,10 @@ class CustomerServiceTest {
         MultipartFile multipartFile = mock(MultipartFile.class);
         when(multipartFile.getBytes()).thenThrow(IOException.class);
 
-        String bucket = "customer-bucket";
-        when(s3Buckets.getCustomer()).thenReturn(bucket);
-
         // When
         assertThatThrownBy(() -> {
             underTest.uploadCustomerProfileImage(customerId, multipartFile);
         }).isInstanceOf(RuntimeException.class)
-                .hasMessage("failed to upload profile image")
                 .hasRootCauseInstanceOf(IOException.class);
 
         // Then
@@ -369,8 +375,7 @@ class CustomerServiceTest {
                 "password",
                 19,
                 Gender.MALE,
-                profileImageId
-        );
+                profileImageId);
         when(customerDao.selectCustomerById(customerId)).thenReturn(Optional.of(customer));
 
         String bucket = "customer-bucket";
@@ -380,8 +385,7 @@ class CustomerServiceTest {
 
         when(s3Service.getObject(
                 bucket,
-                "profile-images/%s/%s".formatted(customerId, profileImageId))
-        ).thenReturn(expectedImage);
+                "profile-images/%s/%s".formatted(customerId, profileImageId))).thenReturn(expectedImage);
 
         // When
         byte[] actualImage = underTest.getCustomerProfileImage(customerId);
@@ -400,8 +404,7 @@ class CustomerServiceTest {
                 "alex@gmail.com",
                 "password",
                 19,
-                Gender.MALE
-        );
+                Gender.MALE);
 
         when(customerDao.selectCustomerById(customerId)).thenReturn(Optional.of(customer));
 

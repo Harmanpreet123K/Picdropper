@@ -3,6 +3,7 @@ package com.amigoscode.customer;
 import com.amigoscode.jwt.JWTUtil;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -17,7 +18,7 @@ public class CustomerController {
     private final JWTUtil jwtUtil;
 
     public CustomerController(CustomerService customerService,
-                              JWTUtil jwtUtil) {
+            JWTUtil jwtUtil) {
         this.customerService = customerService;
         this.jwtUtil = jwtUtil;
     }
@@ -56,23 +57,17 @@ public class CustomerController {
         customerService.updateCustomer(customerId, updateRequest);
     }
 
-    @PostMapping(
-            value = "{customerId}/profile-image",
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
-    )
-    public void uploadCustomerProfileImage(
-            @PathVariable("customerId") Integer customerId,
+    @PostMapping(value = "{customerId}/profile-image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public void uploadCustomerProfileImage(@PathVariable("customerId") Integer customerId,
             @RequestParam("file") MultipartFile file) {
         customerService.uploadCustomerProfileImage(customerId, file);
+
     }
 
-    @GetMapping(
-            value = "{customerId}/profile-image",
-            produces = MediaType.IMAGE_JPEG_VALUE
-    )
-    public byte[] getCustomerProfileImage(
-            @PathVariable("customerId") Integer customerId) {
+    @GetMapping(value = "{customerId}/profile-image", produces = MediaType.IMAGE_JPEG_VALUE)
+    public byte[] getCustomerProfileImage(@PathVariable("customerId") Integer customerId) {
         return customerService.getCustomerProfileImage(customerId);
+
     }
 
 }

@@ -33,23 +33,13 @@ public class Main {
         };
     }
 
-    private static void testBucketUploadAndDownload(S3Service s3Service,
-                                                    S3Buckets s3Buckets) {
-        s3Service.putObject(
-                s3Buckets.getCustomer(),
-                "foo/bar/jamila",
-                "Hello World".getBytes()
-        );
-
-        byte[] obj = s3Service.getObject(
-                s3Buckets.getCustomer(),
-                "foo/bar/jamila"
-        );
-
-        System.out.println("Hooray: " + new String(obj));
+    private void testBucketUploadAndDownload(S3Service s3Service, S3Buckets s3Buckets) {
+        s3Service.putObject("Hello World".getBytes(), "foo", s3Buckets.getCustomer());
+        byte[] obj = s3Service.getObject(s3Buckets.getCustomer(), "foo");
+        System.out.println("Hooray " + new String(obj));
     }
 
-    private static void createRandomCustomer(CustomerRepository customerRepository, PasswordEncoder passwordEncoder) {
+    private void createRandomCustomer(CustomerRepository customerRepository, PasswordEncoder passwordEncoder) {
         var faker = new Faker();
         Random random = new Random();
         Name name = faker.name();
@@ -57,9 +47,9 @@ public class Main {
         String lastName = name.lastName();
         int age = random.nextInt(16, 99);
         Gender gender = age % 2 == 0 ? Gender.MALE : Gender.FEMALE;
-        String email = firstName.toLowerCase() + "." + lastName.toLowerCase() + "@amigoscode.com";
+        String email = firstName.toLowerCase() + "." + lastName.toLowerCase() + "@test.com";
         Customer customer = new Customer(
-                firstName +  " " + lastName,
+                firstName + " " + lastName,
                 email,
                 passwordEncoder.encode("password"),
                 age,

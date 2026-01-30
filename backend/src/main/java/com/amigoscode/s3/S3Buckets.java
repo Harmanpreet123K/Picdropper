@@ -16,4 +16,5 @@ public class S3Buckets {
     public void setCustomer(String customer) {
         this.customer = customer;
     }
+
 }

@@ -11,13 +11,14 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Import;
 
 import java.util.Optional;
+import java.util.Optional;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import({TestConfig.class})
+@Import({ TestConfig.class })
 class CustomerRepositoryTest extends AbstractTestcontainers {
 
     @Autowired
@@ -130,7 +131,6 @@ class CustomerRepositoryTest extends AbstractTestcontainers {
         assertThat(customerOptional)
                 .isPresent()
                 .hasValueSatisfying(
-                        c -> assertThat(c.getProfileImageId()).isEqualTo("2222")
-                );
+                        c -> assertThat(c.getProfileImageId()).isEqualTo("2222"));
     }
 }

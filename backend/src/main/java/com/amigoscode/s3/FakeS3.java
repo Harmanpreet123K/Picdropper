@@ -17,12 +17,13 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class FakeS3 implements S3Client {
 
     // TODO: Check if this works for Windows users
-    private static final String PATH =
-            System.getProperty("user.home") + "/.amigoscode/s3";
+    private static final Path PATH = Paths.get(System.getProperty("user.home"), ".hamu", "s3");
 
     @Override
     public String serviceName() {
@@ -36,7 +37,7 @@ public class FakeS3 implements S3Client {
 
     @Override
     public PutObjectResponse putObject(PutObjectRequest putObjectRequest,
-                                       RequestBody requestBody)
+            RequestBody requestBody)
             throws AwsServiceException, SdkClientException {
         InputStream inputStream = requestBody.contentStreamProvider().newStream();
 
@@ -44,12 +45,10 @@ public class FakeS3 implements S3Client {
             byte[] bytes = IOUtils.toByteArray(inputStream);
             FileUtils.writeByteArrayToFile(
                     new File(
-                         buildObjectFullPath(
-                                 putObjectRequest.bucket(),
-                                 putObjectRequest.key())
-                    ),
-                    bytes
-            );
+                            buildObjectFullPath(
+                                    putObjectRequest.bucket(),
+                                    putObjectRequest.key())),
+                    bytes);
             return PutObjectResponse.builder().build();
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -59,18 +58,16 @@ public class FakeS3 implements S3Client {
     @Override
     public ResponseInputStream<GetObjectResponse> getObject(
             GetObjectRequest getObjectRequest)
-            throws  AwsServiceException, SdkClientException {
+            throws AwsServiceException, SdkClientException {
 
         try {
             FileInputStream fileInputStream = new FileInputStream(
                     buildObjectFullPath(
                             getObjectRequest.bucket(),
-                            getObjectRequest.key())
-            );
+                            getObjectRequest.key()));
             return new ResponseInputStream<>(
                     GetObjectResponse.builder().build(),
-                    fileInputStream
-            );
+                    fileInputStream);
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);
         }
