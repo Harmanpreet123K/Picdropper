@@ -13,6 +13,29 @@ import Home from "./Home.jsx";
 
 const { ToastContainer } = createStandaloneToast();
 
+// const router = createBrowserRouter([
+//     {
+//         path: "/",
+//         element: <Login />
+//     },
+//     {
+//         path: "/signup",
+//         element: <Signup />
+//     },
+//     {
+//         path: "dashboard",
+//         element: <ProtectedRoute><Customer /></ProtectedRoute>
+//     },
+//     {
+//         path: "dashboard/createnote",
+//         element: <ProtectedRoute><Customer /></ProtectedRoute>
+//     },
+//     {
+//         path: "dashboard/settings",
+//         element: <ProtectedRoute><Customer /></ProtectedRoute>
+//     }
+// ])
+
 const router = createBrowserRouter([
     {
         path: "/",
@@ -24,11 +47,15 @@ const router = createBrowserRouter([
     },
     {
         path: "dashboard",
-        element: <ProtectedRoute><Home/></ProtectedRoute>
+        element: <Customer />
     },
     {
-        path: "dashboard/customers",
-        element: <ProtectedRoute><Customer /></ProtectedRoute>
+        path: "dashboard/createnote",
+        element: <Customer />
+    },
+    {
+        path: "dashboard/settings",
+        element: <Customer />
     }
 ])
 
@@ -36,11 +63,18 @@ ReactDOM
     .createRoot(document.getElementById('root'))
     .render(
         <React.StrictMode>
-            <ChakraProvider>
-                <AuthProvider>
-                    <RouterProvider router={router} />
-                </AuthProvider>
-                <ToastContainer />
-            </ChakraProvider>
-        </React.StrictMode>,
+             <ChakraProvider>
+                     <RouterProvider router={router} />
+                 <ToastContainer />
+             </ChakraProvider>
+         </React.StrictMode>,
+
+        // <React.StrictMode>
+        //     <ChakraProvider>
+        //         <AuthProvider>
+        //             <RouterProvider router={router} />
+        //         </AuthProvider>
+        //         <ToastContainer />
+        //     </ChakraProvider>
+        // </React.StrictMode>,
     )

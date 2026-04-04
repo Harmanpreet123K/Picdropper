@@ -34,12 +34,8 @@ export default function CardWithImage({
   id,
   name,
   email,
-  age,
-  gender,
-  imageNumber,
   fetchCustomers,
 }) {
-  const randomUserGender = gender === "MALE" ? "men" : "women";
 
   const { isOpen, onOpen, onClose } = useDisclosure();
   const cancelRef = useRef();
@@ -82,15 +78,12 @@ export default function CardWithImage({
               {name}
             </Heading>
             <Text color={"gray.500"}>{email}</Text>
-            <Text color={"gray.500"}>
-              Age {age} | {gender}
-            </Text>
           </Stack>
         </Box>
         <Stack direction={"row"} justify={"center"} spacing={6} p={4}>
           <Stack>
             <UpdateCustomerDrawer
-              initialValues={{ name, email, age }}
+              initialValues={{ name, email}}
               customerId={id}
               fetchCustomers={fetchCustomers}
             />

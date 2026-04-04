@@ -101,10 +101,6 @@ const UpdateCustomerForm = ({ fetchCustomers, initialValues, customerId }) => {
           email: Yup.string()
             .email("Must be 20 characters or less")
             .required("Required"),
-          age: Yup.number()
-            .min(16, "Must be at least 16 years of age")
-            .max(100, "Must be less than 100 years of age")
-            .required(),
         })}
         onSubmit={(updatedCustomer, { setSubmitting }) => {
           setSubmitting(true);
@@ -140,14 +136,7 @@ const UpdateCustomerForm = ({ fetchCustomers, initialValues, customerId }) => {
                 label="Email Address"
                 name="email"
                 type="email"
-                placeholder="jane@formik.com"
-              />
-
-              <MyTextInput
-                label="Age"
-                name="age"
-                type="number"
-                placeholder="20"
+                placeholder="jane@gmail.com"
               />
 
               <Button

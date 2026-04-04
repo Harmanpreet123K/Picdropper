@@ -78,7 +78,7 @@ const LoginForm = () => {
                             label={"Email"}
                             name={"username"}
                             type={"email"}
-                            placeholder={"hello@amigoscode.com"}
+                            placeholder={"hello@gmail.com"}
                         />
                         <MyTextInput
                             label={"Password"}
@@ -107,7 +107,7 @@ const Login = () => {
 
     useEffect(() => {
         if (customer) {
-            navigate("/dashboard/customers");
+            navigate("/dashboard");
         }
     })
 
@@ -136,11 +136,6 @@ const Login = () => {
                 justifyContent={"center"}
                 bgGradient={{sm: 'linear(to-r, blue.600, purple.600)'}}
             >
-                <Text fontSize={"6xl"} color={'white'} fontWeight={"bold"} mb={5}>
-                    <Link target={"_blank"} href={"https://amigoscode.com/courses"}>
-                        Enrol Now
-                    </Link>
-                </Text>
                 <Image
                     alt={'Login Image'}
                     objectFit={'scale-down'}

@@ -47,8 +47,6 @@ const CreateCustomerForm = ({ onSuccess }) => {
                 initialValues={{
                     name: '',
                     email: '',
-                    age: 0,
-                    gender: '',
                     password: ''
                 }}
                 validationSchema={Yup.object({
@@ -58,19 +56,9 @@ const CreateCustomerForm = ({ onSuccess }) => {
                     email: Yup.string()
                         .email('Must be 20 characters or less')
                         .required('Required'),
-                    age: Yup.number()
-                        .min(16, 'Must be at least 16 years of age')
-                        .max(100, 'Must be less than 100 years of age')
-                        .required(),
                     password: Yup.string()
                         .min(4, 'Must be 4 characters or more')
                         .max(15, 'Must be 15 characters or less')
-                        .required('Required'),
-                    gender: Yup.string()
-                        .oneOf(
-                            ['MALE', 'FEMALE'],
-                            'Invalid gender'
-                        )
                         .required('Required'),
                 })}
                 onSubmit={(customer, {setSubmitting}) => {
@@ -108,14 +96,7 @@ const CreateCustomerForm = ({ onSuccess }) => {
                                 label="Email Address"
                                 name="email"
                                 type="email"
-                                placeholder="jane@formik.com"
-                            />
-
-                            <MyTextInput
-                                label="Age"
-                                name="age"
-                                type="number"
-                                placeholder="20"
+                                placeholder="hello@gmail.com"
                             />
 
                             <MyTextInput
@@ -124,12 +105,6 @@ const CreateCustomerForm = ({ onSuccess }) => {
                                 type="password"
                                 placeholder={"pick a secure password"}
                             />
-
-                            <MySelect label="Gender" name="gender">
-                                <option value="">Select gender</option>
-                                <option value="MALE">Male</option>
-                                <option value="FEMALE">Female</option>
-                            </MySelect>
 
                             <Button disabled={!isValid || isSubmitting} type="submit">Submit</Button>
                         </Stack>
